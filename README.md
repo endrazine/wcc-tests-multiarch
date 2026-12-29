@@ -8,7 +8,7 @@ Each target architecture is built in its own Docker image (via QEMU
 `make` targets exercises libification (`wld`), procedural debugging (`wsh`),
 application relinking, and lightweight standalone operation on every arch.
 
-[![DOI](https://zenodo.org/badge/DOI/<CONCEPT_DOI>.svg)](https://doi.org/<CONCEPT_DOI>)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25768892.svg)](https://doi.org/10.5281/zenodo.25768892)
 
 ## Supported architectures (16)
 
@@ -23,7 +23,7 @@ application relinking, and lightweight standalone operation on every arch.
 | `unofficial/Dockerfile` | `polyarch/debian-ports` | ppc, ppc64, riscv64, mips64le, sh4, m68k, sparc64, alpha, hppa, loong64 |
 
 WCC is pinned to a single commit for reproducibility — `WCC_REF` in each
-Dockerfile (currently `<WCC_COMMIT_HASH>`). `WCC_NO_RUST=1` is set: the Rust
+Dockerfile (currently `38a57ea8b1d87c03de2faa0587d26d026ffb0bb7`). `WCC_NO_RUST=1` is set: the Rust
 demangler is cosmetic and not required by the SAL benchmark, and skipping it
 avoids a crates.io/rustup bootstrap that is unreliable under emulation. The
 `i386` image builds under `linux32` so that `uname -m` reports `i686` inside
