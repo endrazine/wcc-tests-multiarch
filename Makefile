@@ -10,7 +10,7 @@ all::
 	docker build --platform=linux/arm/v7 . -t wcc-arm:latest --no-cache|| :
 	docker build --platform=linux/s390x . -t wcc-s390x:latest --no-cache|| :
 	docker build --platform=linux/ppc64le . -t wcc-ppc64le:latest --no-cache|| :
-	docker build --platform=linux/386 . -f Dockerfile-i386 -t wcc-386:latest --no-cache|| :
+	docker build --platform=linux/386 . -f Dockerfile-i386 -t wcc-386:latest --no-cache || :
 	docker build --platform=linux/amd64 . -t wcc-amd64:latest --no-cache|| :
 	cd unofficial && make
 
@@ -18,7 +18,7 @@ export-lightweight::
 	mkdir -p /tmp/wsh
 
 	# Export wsh/aarch64
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/aarch64 wcc-aarch64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/aarch64 wcc-aarch64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/aarch64/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/aarch64 wcc-aarch64:latest bash -c "cp /lib/ld-linux-aarch64.so.1 /tmp/static/aarch64/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/aarch64 wcc-aarch64:latest bash -c "cp /lib/aarch64-linux-gnu/libc.so.6 /tmp/static/aarch64/"|| :
@@ -33,7 +33,7 @@ export-lightweight::
 
 
 	# Export wsh/armv7
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/arm/v7 wcc-arm:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/arm/v7 wcc-arm:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/armv7l
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/arm/v7 wcc-arm:latest bash -c "cp /lib/ld-linux-armhf.so.3 /tmp/static/armv7l/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/arm/v7 wcc-arm:latest bash -c "cp /lib/arm-linux-gnueabihf/libc.so.6 /tmp/static/armv7l/"|| :
@@ -50,7 +50,7 @@ export-lightweight::
 
 
 	# Export wsh/s390
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/s390x wcc-s390x:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/s390x wcc-s390x:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/s390x/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/s390x wcc-s390x:latest bash -c "cp /lib/ld64.so.1 /tmp/static/s390x/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/s390x wcc-s390x:latest bash -c "cp /lib/s390x-linux-gnu/libc.so.6 /tmp/static/s390x/"|| :
@@ -67,34 +67,34 @@ export-lightweight::
 
 
 	# Export mips64
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/mips64le wcc-mips64le:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/mips64le wcc-mips64le:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/mips64/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/mips64le wcc-mips64le:latest bash -c "cp /lib64/ld.so.1 /tmp/static/mips64/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/mips64le wcc-mips64le:latest bash -c "cp /lib/mips64el-linux-gnuabi64/libc.so.6 /tmp/static/mips64/"|| :
 
 	# Export ppc64le
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64le wcc-ppc64le:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64le wcc-ppc64le:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/ppc64le/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64le wcc-ppc64le:latest bash -c "cp /lib64/ld64.so.2 /tmp/static/ppc64le/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64le wcc-ppc64le:latest bash -c "cp /lib/powerpc64le-linux-gnu/libc.so.6 /tmp/static/ppc64le/"|| :
 
 	# Export 
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 
 	# Export alpha
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/alpha wcc-alpha:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/alpha wcc-alpha:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/alpha/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/alpha wcc-alpha:latest bash -c "cp /lib/ld-linux.so.2 /tmp/static/alpha/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/alpha wcc-alpha:latest bash -c "cp /lib/alpha-linux-gnu/libc.so.6.1 /tmp/static/alpha/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/alpha wcc-alpha:latest bash -c "cp /lib/alpha-linux-gnu/libc.so.6.1 /tmp/static/alpha/libc.so.6"|| :
 
 
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 
 	# Export m68k
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/m68k wcc-m68k:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/m68k wcc-m68k:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/m68k/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/m68k wcc-m68k:latest bash -c "cp /lib/ld.so.1 /tmp/static/m68k/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/m68k wcc-m68k:latest bash -c "cp /lib/m68k-linux-gnu/libc.so.6 /tmp/static/m68k/"|| :
@@ -108,7 +108,7 @@ export-lightweight::
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/m68k wcc-m68k:latest bash -c "cp /lib/m68k-linux-gnu/libuuid.so.1 /tmp/static/m68k/"|| :
 
 	# Export ppc
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc wcc-ppc:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc wcc-ppc:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/ppc/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc wcc-ppc:latest bash -c "cp /lib/ld.so.1 /tmp/static/ppc/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc wcc-ppc:latest bash -c "cp /lib/powerpc-linux-gnu/libc.so.6 /tmp/static/ppc/"|| :
@@ -123,16 +123,16 @@ export-lightweight::
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc wcc-ppc:latest bash -c "cp /lib/powerpc-linux-gnu/libc.so.6 /tmp/static/ppc/"|| :
 
 	# Export ppc64
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64 wcc-ppc64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64 wcc-ppc64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/ppc64/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64 wcc-ppc64:latest bash -c "cp /lib64/ld64.so.1 /tmp/static/ppc64/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/ppc64 wcc-ppc64:latest bash -c "cp /lib/powerpc64-linux-gnu/libc.so.6 /tmp/static/ppc64/"|| :
 
 	# Export riscv
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 
 	# Export sh4
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sh4 wcc-sh4:latest bash -c "cp /root/wcc/src/wsh/wsh /tmp/static/wsh-sh4"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sh4 wcc-sh4:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh /tmp/static/wsh-sh4"|| :
 	mkdir -p /tmp/wsh/sh4/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sh4 wcc-sh4:latest bash -c "cp /lib/ld-linux.so.2 /tmp/static/sh4/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sh4 wcc-sh4:latest bash -c "cp /lib/sh4-linux-gnu/libc.so.6 /tmp/static/sh4/"|| :
@@ -147,7 +147,7 @@ export-lightweight::
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sh4 wcc-sh4:latest bash -c "cp /lib/sh4-linux-gnu/libm* /tmp/static/sh4/"|| :
 
 	# Export sparc64
-	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /root/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
 	mkdir -p /tmp/wsh/sparc64/
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /lib64/ld-linux.so.2 /tmp/static/sparc64/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /lib/sparc64-linux-gnu/libc.so.6 /tmp/static/sparc64/"|| :
