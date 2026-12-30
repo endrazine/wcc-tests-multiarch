@@ -152,18 +152,64 @@ export-lightweight::
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /lib64/ld-linux.so.2 /tmp/static/sparc64/"|| :
 	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/sparc64 wcc-sparc64:latest bash -c "cp /lib/sparc64-linux-gnu/libc.so.6 /tmp/static/sparc64/"|| :
 
+	# Export Loongarch64
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	mkdir -p /tmp/wsh/loongarch64/
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /lib/loongarch64-linux-gnu/ld-linux-loongarch-lp64d.so.1 /tmp/static/loongarch64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /lib/loongarch64-linux-gnu/libc.so.6 /tmp/static/loongarch64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /lib/loongarch64-linux-gnu/libcapstone.so.5 /tmp/static/loongarch64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/loong64 wcc-loong64:latest bash -c "cp /lib/loongarch64-linux-gnu/libm.so.6 /tmp/static/loongarch64/"|| :
+
+	# Export PA-RISC (hppa)
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	mkdir -p /tmp/wsh/hppa/
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /lib/hppa-linux-gnu/ld.so.1 /tmp/static/hppa/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /lib/hppa-linux-gnu/libc.so.6 /tmp/static/hppa/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /lib/hppa-linux-gnu/libcapstone.so.5 /tmp/static/hppa/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/hppa wcc-hppa:latest bash -c "cp /lib/hppa-linux-gnu/libm.so.6 /tmp/static/hppa/"|| :
+
+	# Export riscv64
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	mkdir -p /tmp/wsh/riscv64/
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /lib/riscv64-linux-gnu/ld-* /tmp/static/riscv64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /lib/riscv64-linux-gnu/libc.so.6 /tmp/static/riscv64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /lib/riscv64-linux-gnu/libcapstone.so.5 /tmp/static/riscv64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/riscv64 wcc-riscv64:latest bash -c "cp /lib/riscv64-linux-gnu/libm.so.6 /tmp/static/riscv64/"|| :
+
+	# Export amd64
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	mkdir -p /tmp/wsh/x86_64/
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /lib/x86_64-linux-gnu/ld-* /tmp/static/x86_64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /lib/x86_64-linux-gnu/libc.so.6 /tmp/static/x86_64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /lib/x86_64-linux-gnu/libcapstone.so.5 /tmp/static/x86_64/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/amd64 wcc-amd64:latest bash -c "cp /lib/x86_64-linux-gnu/libm.so.6 /tmp/static/x86_64/"|| :
+
+	# Export i386
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /root/wcc-env/wcc/src/wsh/wsh-* /tmp/static/"|| :
+	mkdir -p /tmp/wsh/i386/
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /lib/i386-linux-gnu/ld-linux.so.2 /tmp/static/i386/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /lib/i386-linux-gnu/libc.so.6 /tmp/static/i386/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /lib/i386-linux-gnu/libcapstone.so.5 /tmp/static/i386/"|| :
+	docker run -v /tmp/wsh:/tmp/static -it --platform=linux/386 wcc-386:latest bash -c "cp /lib/i386-linux-gnu/libm.so.6 /tmp/static/i386/"|| :
+
+
 testlightweight::
-	LD_LIBRARY_PATH=/tmp/wsh/armv7l:$LD_LIBRARY_PATH /tmp/wsh/armv7l/ld-linux-armhf.so.3 /tmp/wsh/wsh-armv7l -q < basic.wsh
-	LD_LIBRARY_PATH=/tmp/wsh/aarch64:$LD_LIBRARY_PATH /tmp/wsh/aarch64/ld-linux-aarch64.so.1 /tmp/wsh/wsh-aarch64 -q < basic.wsh
-	LD_LIBRARY_PATH=/tmp/wsh/s390x:$LD_LIBRARY_PATH /tmp/wsh/s390x/ld64.so.1 /tmp/wsh/wsh-s390x -q < basic.wsh
-#	LD_LIBRARY_PATH=/tmp/wsh/mips64/:$LD_LIBRARY_PATH /tmp/wsh/mips64/ld.so.1 /tmp/wsh/wsh-mips64 -q < basic.wsh
-	LD_LIBRARY_PATH=/tmp/wsh/ppc64le/:$LD_LIBRARY_PATH /tmp/wsh/ppc64le/ld64.so.2 /tmp/wsh/wsh-ppc64le -q < basic.wsh
-#	LD_LIBRARY_PATH=/tmp/wsh/alpha/:$LD_LIBRARY_PATH /tmp/wsh/alpha/ld-linux.so.2 /tmp/wsh/wsh-alpha -q < basic.wsh
-	LD_LIBRARY_PATH=/tmp/wsh/ppc:$LD_LIBRARY_PATH /tmp/wsh/ppc/ld.so.1 /tmp/wsh/wsh-ppc -q < basic.wsh
-	LD_LIBRARY_PATH=/tmp/wsh/ppc64:$LD_LIBRARY_PATH /tmp/wsh/ppc64/ld64.so.1 /tmp/wsh/wsh-ppc64 -q < basic.wsh
-#	LD_LIBRARY_PATH=/tmp/wsh/m68k:$LD_LIBRARY_PATH /tmp/wsh/m68k/ld.so.1 /tmp/wsh/wsh-m68k -q < basic.wsh
-#	LD_LIBRARY_PATH=/tmp/wsh/sh4:$LD_LIBRARY_PATH /tmp/wsh/sh4/ld-linux.so.2 /tmp/wsh/wsh-sh4 -q < basic.wsh || :
-#	LD_LIBRARY_PATH=/tmp/wsh/sparc64:$LD_LIBRARY_PATH /tmp/wsh/sparc64/ld-linux.so.2 /tmp/wsh/wsh-sparc64 -q < basic.wsh || :
+	/tmp/wsh/aarch64/ld-linux-aarch64.so.1 /tmp/wsh/wsh-aarch64 /tmp/wsh/aarch64/libc.so.6 < basic.wsh
+	/tmp/wsh/alpha/ld-linux.so.2 /tmp/wsh/wsh-alpha /tmp/wsh/alpha/libc.so.6 < basic.wsh
+	/tmp/wsh/armv7l/ld-linux-armhf.so.3 /tmp/wsh/wsh-armv7l /tmp/wsh/armv7l/libc.so.6 < basic.wsh
+	/tmp/wsh/m68k/ld.so.1 /tmp/wsh/wsh-m68k /tmp/wsh/m68k/libc.so.6 < basic.wsh
+	/tmp/wsh/mips64/ld.so.1 /tmp/wsh/wsh-mips64 /tmp/wsh/mips64/libc.so.6 < basic.wsh
+	/tmp/wsh/ppc/ld.so.1 /tmp/wsh/wsh-ppc /tmp/wsh/ppc/libc.so.6 < basic.wsh
+	/tmp/wsh/ppc64/ld64.so.1 /tmp/wsh/wsh-ppc64 /tmp/wsh/ppc64/libc.so.6 < basic.wsh
+	/tmp/wsh/ppc64le/ld64.so.2 /tmp/wsh/wsh-ppc64le /tmp/wsh/ppc64le/libc.so.6 < basic.wsh
+	/tmp/wsh/s390x/ld64.so.1 /tmp/wsh/wsh-s390x /tmp/wsh/s390x/libc.so.6 < basic.wsh
+	LD_PRELOAD=/tmp/wsh/sh4/libm.so:/tmp/wsh/sh4/libcapstone.so.5:/tmp/wsh/sh4/libc.so.6 /tmp/wsh/sh4/ld-linux.so.2 /tmp/wsh/wsh-sh4 /tmp/wsh/sh4/libc.so.6 < basic.wsh
+	/tmp/wsh/sparc64/ld-linux.so.2 /tmp/wsh/wsh-sparc64 /tmp/wsh/sparc64/libc.so.6 < basic.wsh
+	/tmp/wsh/loongarch64/ld-linux-loongarch-lp64d.so.1 /tmp/wsh/wsh-loongarch64 /tmp/wsh/loongarch64/libc.so.6 < basic.wsh
+	LD_PRELOAD=/tmp/wsh/hppa/libcapstone.so.5:/tmp/wsh/hppa/libm.so.6:/tmp/wsh/hppa/libc.so.6 /tmp/wsh/hppa/ld.so.1 /tmp/wsh/wsh-parisc /tmp/wsh/hppa/libc.so.6 < basic.wsh
+	/tmp/wsh/riscv64/ld-linux-riscv64-lp64d.so.1 /tmp/wsh/wsh-riscv64 /tmp/wsh/riscv64/libc.so.6 < basic.wsh
+	/tmp/wsh/x86_64/ld-linux-x86-64.so.2 /tmp/wsh/wsh-x86_64 /tmp/wsh/x86_64/libc.so.6 < basic.wsh
+	LD_PRELOAD=/tmp/wsh/i386/libcapstone.so.5:/tmp/wsh/i386/libc.so.6 /tmp/wsh/i386/ld-linux.so.2 /tmp/wsh/wsh-i686 /tmp/wsh/i386/libc.so.6 < basic.wsh
 
 testlightweight-apache::
 	export LD_PRELOAD=""
